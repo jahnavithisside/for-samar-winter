@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>For Samar ❄️</title>
+  <meta name="description" content="A snowy, winter-themed romantic gift page for Samar.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eaf3fa;
+      --bg2: #d7e8f6;
+      --ink: #14263d;
+      --soft: #4b6580;
+      --card: #ffffffcc;
+      --ice: #3f8fd2;
+      --warm: #d98a2b;
+      --blush: #e5688a;
+      --flake: #ffffff;
+      --line: #b9d3ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1b2e;
+        --bg2: #17294a;
+        --ink: #eaf3fa;
+        --soft: #a9c0d9;
+        --card: #1a2d4acc;
+        --ice: #8cc3f2;
+        --warm: #f2b66d;
+        --blush: #f4a6b8;
+        --flake: #ffffff;
+        --line: #2d4a73;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1b2e;
+      --bg2: #17294a;
+      --ink: #eaf3fa;
+      --soft: #a9c0d9;
+      --card: #1a2d4acc;
+      --ice: #8cc3f2;
+      --warm: #f2b66d;
+      --blush: #f4a6b8;
+      --flake: #ffffff;
+      --line: #2d4a73;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0); }
+    body {
+      margin: 0;
+      background: linear-gradient(var(--bg), var(--bg2));
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: Figtree, system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    h1, h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 .6rem;
+    }
+    h1 { font-size: clamp(2.2rem, 8vw, 4rem); }
+    h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); }
+    p { margin: .3rem 0; }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.5rem 1.2rem;
+      text-align: center;
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .sub { color: var(--soft); }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      padding: .75rem 1.5rem;
+      background: var(--ice);
+      color: #fff;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      button { color: #0e1b2e; }
+    }
+    button:focus-visible { outline: 3px solid var(--warm); outline-offset: 3px; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.2rem;
+      backdrop-filter: blur(6px);
+    }
+    #main { display: none; }
+    .counter {
+      display: flex;
+      gap: .6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .counter div { min-width: 72px; padding: .8rem .5rem; }
+    .counter b {
+      display: block;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 2rem;
+      color: var(--warm);
+    }
+    .tc { text-align: left; }
+    .tc label { display: flex; gap: .6rem; align-items: flex-start; margin: .7rem 0; }
+    .tc input {
+      margin-top: .35rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      flex: 0 0 auto;
+      accent-color: var(--ice);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: .9rem;
+      margin-top: 1rem;
+    }
+    .flip {
+      position: relative;
+      perspective: 800px;
+      height: 175px;
+      cursor: pointer;
+      border: 0;
+      background: none;
+      padding: 0;
+      color: inherit;
+      text-align: center;
+    }
+    .flip i {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      transition: transform .6s;
+      font-style: normal;
+    }
+    .flip .f {
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+    }
+    .flip .b {
+      background: var(--ice);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: .98rem;
+    }
+    @media (prefers-color-scheme: dark) { .flip .b { color: #0e1b2e; } }
+    .flip.on .f { transform: rotateY(-180deg); }
+    .flip.on .b { transform: rotateY(0); }
+    .env {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 1rem;
+      font-weight: 600;
+    }
+    .msg {
+      margin-top: 1rem;
+      min-height: 3rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--warm);
+    }
+    .jar { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+    .jar button {
+      width: 58px;
+      height: 58px;
+      padding: 0;
+      font-size: 1.6rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .song {
+      display: flex;
+      gap: .9rem;
+      text-align: left;
+      align-items: center;
+      padding: .8rem 1rem;
+      margin: .6rem 0;
+    }
+    .song span { font-size: 1.5rem; }
+    .song small { color: var(--soft); display: block; }
+    a.sp {
+      display: inline-block;
+      margin-top: .2rem;
+      color: var(--ice);
+      font-weight: 600;
+    }
+    .manual { text-align: left; margin: 0; padding-left: 1.2rem; }
+    #arena {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+      margin-top: 1rem;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      touch-action: manipulation;
+    }
+    #arena .fl {
+      position: absolute;
+      top: -60px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--ice);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    @keyframes fall { to { transform: translateY(310px); } }
+    .finale {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.4rem;
+      min-height: 70px;
+    }
+    #yes { background: var(--blush); transition: transform .2s; color: #fff; }
+    #no { background: var(--soft); color: #fff; transition: left .15s, top .15s; }
+    @media (prefers-color-scheme: dark) { #yes, #no { color: #0e1b2e; } }
+    .pop {
+      position: fixed;
+      top: -30px;
+      z-index: 50;
+      pointer-events: none;
+      animation: fall2 3s ease-in forwards;
+    }
+    @keyframes fall2 { to { transform: translateY(115vh) rotate(260deg); } }
+    @media (prefers-reduced-motion: reduce) { .flip i { transition: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <section class="hero" id="hero">
+    <p class="sub">for Samar ❄️</p>
+    <h1>Hey Winter,<br>I made something for you.</h1>
+    <p class="sub">Day 1 ka gift. Thoda sa pyaar, thoda sa code.</p>
+    <p style="margin-top:1.5rem"><button id="open">Open it</button></p>
+  </section>
+
+  <div id="main">
+    <section>
+      <h2>Terms &amp; Conditions of dating me</h2>
+      <p class="sub">Please read carefully. Tick everything to continue.</p>
+      <div class="box tc" style="margin-top:1rem">
+        <label><input type="checkbox" class="tck"> Clause 1: Be honest with me, always. If something is going on, tell me yourself.</label>
+        <label><input type="checkbox" class="tck"> Clause 2: No restrictions. Keep your friends and your freedom.</label>
+        <label><input type="checkbox" class="tck"> Clause 3: Tell me everything and share everything with me. Don’t hide anything. I’ll never judge you or get offended.</label>
+        <label><input type="checkbox" class="tck"> Clause 4: Be there when I need you, especially when I’m low.</label>
+        <label><input type="checkbox" class="tck"> Clause 5: Listen to my little talks, even the ones that make no sense. 😂</label>
+        <label><input type="checkbox" class="tck"> Clause 6: Give my feelings the importance they deserve.</label>
+        <label><input type="checkbox" class="tck"> Clause 7: Give me your attention and your love. Admire me a little, too. 😌</label>
+        <label><input type="checkbox" class="tck"> Clause 8: If I get something wrong, talk to me instead of staying upset.</label>
+        <label><input type="checkbox" class="tck"> Clause 9: Feed me on time. Hungry Jahnavi is dangerous. 🍕</label>
+        <label><input type="checkbox" class="tck"> Clause 10: Say “you’re right” at least once a week.</label>
+        <label><input type="checkbox" class="tck"> Clause 11: Hugs are the official fix for most problems. 🤍</label>
+        <div style="text-align:center"><button id="sign" disabled>Sign here, Samar</button></div>
+        <p id="signed" class="msg" style="text-align:center"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Day 1 ✨</h2>
+      <p class="sub">Samar + Jahnavi. 17 Dec ki raat 11 baje se. Yeh counter ab kabhi rukega nahi.</p>
+      <div class="counter">
+        <div class="box"><b id="cd">1</b>day</div>
+        <div class="box"><b id="ch">0</b>hours</div>
+        <div class="box"><b id="cm">0</b>mins</div>
+        <div class="box"><b id="cs">0</b>secs</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why Winter?</h2>
+      <p class="sub">Tap a card.</p>
+      <div class="grid">
+        <button class="flip"><i class="f">Because you’re so sweet</i><i class="b">Tu itna sweet hai, aur jis tarah tune meri care ki, waisi kisi ne nahi ki.</i></button>
+        <button class="flip"><i class="f">Because of your touch</i><i class="b">Tera har touch alag tha, aur usme mujhe bahut special feel hua.</i></button>
+        <button class="flip"><i class="f">Because of your eyes</i><i class="b">Teri eye contact, teri smile, mujhe dekhne ka tera tareeka, sab kuch alag tha.</i></button>
+        <button class="flip"><i class="f">Because I feel safe</i><i class="b">Tune mujhe safe feel karaya, aur yeh bhi ki main matter karti hoon.</i></button>
+        <button class="flip"><i class="f">Because you feel like home</i><i class="b">Anjaan sheher mein bhi tune mujhe ghar jaisa feel karaya.</i></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Open when…</h2>
+      <div class="grid">
+        <button class="env" data-m="Open when you miss me: close your eyes, imagine mera hug, aur mujhe call kar de. 💙">💌 you miss me</button>
+        <button class="env" data-m="Open when I annoy you: sorry in advance. Ice cream meri taraf se 🍦 aur ek kiss bhi 😘">💌 I annoy you</button>
+        <button class="env" data-m="Open when you need a laugh: yaad kar, I once tripped on flat ground. 😭">💌 you need a laugh</button>
+        <button class="env" data-m="Open when you can’t sleep: gin le ek se sau tak, tab tak main tere saath hoon. 🌙">💌 you can’t sleep</button>
+      </div>
+      <p class="msg" id="envmsg">Pick an envelope.</p>
+    </section>
+
+    <section>
+      <h2>Winter wishes</h2>
+      <p class="sub">Samar, yeh jagah tumhari hai. Jo bhi wish ho, likh do.</p>
+      <textarea id="wtxt" rows="3" maxlength="300" placeholder="Meri wish hai..." aria-label="Your wish" style="width:100%;margin-top:1rem;padding:.8rem 1rem;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"></textarea>
+      <p><button id="wadd">Add my wish ❄️</button></p>
+      <div id="wlist"></div>
+      <p class="msg" id="wmsg"></p>
+    </section>
+
+    <section>
+      <h2>Our playlist 🎧</h2>
+      <p class="sub">Tap to listen on Spotify.</p>
+      <div class="box song"><span>🎵</span><div><b>Be Intehaan</b><br><a class="sp" href="https://open.spotify.com/track/04y4IqZt14y7k7pXYE19Zy" target="_blank" rel="noopener">Listen on Spotify</a></div></div>
+      <div class="box song"><span>🎵</span><div><b>Jaane Na</b><br><a class="sp" href="https://open.spotify.com/track/4iFPsNzNV7V9KJgcOX7TEO" target="_blank" rel="noopener">Listen on Spotify</a></div></div>
+      <div class="box song"><span>🎵</span><div><b>Teri Meri Kahani</b><br><a class="sp" href="https://open.spotify.com/track/4gALQzXkEYPdAlIGCXwHnJ" target="_blank" rel="noopener">Listen on Spotify</a></div></div>
+    </section>
+
+    <section>
+      <h2>Songs that remind me of you 💙</h2>
+      <p class="sub">Yeh gaane sunte hi mujhe tu yaad aata hai.</p>
+      <div class="box song"><span>🎶</span><div><b>Jaat Ki Yaari</b><br><a class="sp" href="https://open.spotify.com/track/1igcUJv91WV6U5KtBN8rpJ" target="_blank" rel="noopener">Listen on Spotify</a></div></div>
+      <div class="box song"><span>🎶</span><div><b>Sheesha</b><br><a class="sp" href="https://open.spotify.com/track/412poAqbwD8OC0dYD1nBkV" target="_blank" rel="noopener">Listen on Spotify</a></div></div>
+      <div class="box song"><span>🎶</span><div><b>Gaade Paacche Gaadi</b><br><a class="sp" href="https://open.spotify.com/track/1QTMuhEex1q0od6wowb1EF" target="_blank" rel="noopener">Listen on Spotify</a></div></div>
+      <div class="box song"><span>🎶</span><div><b>Gypsy</b><br><a class="sp" href="https://open.spotify.com/track/1jatFRyNym063A5LiYe5uR" target="_blank" rel="noopener">Listen on Spotify</a></div></div>
+    </section>
+
+    <section>
+      <h2>User manual: Jahnavi</h2>
+      <div class="box">
+        <ul class="manual">
+          <li>Hungry = dangerous.</li>
+          <li>Sleepy = also dangerous.</li>
+          <li>Sports talk = she will never stop.</li>
+          <li>Hugs fix most things.</li>
+          <li>No refund, no exchange, lifetime warranty.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Catch the snowflakes</h2>
+      <p class="sub">Catch 10 to unlock a secret message.</p>
+      <p><button id="start">Start</button> &nbsp; Score: <b id="score">0</b></p>
+      <div id="arena"></div>
+      <p class="msg" id="secret"></p>
+    </section>
+
+    <section class="finale">
+      <h2 id="q">Samar,<br>are you ready to tolerate me?? 🥺</h2>
+      <p class="sub" id="sq">Soch ke jawab dena. (Nahi, bas Yes dabana.)</p>
+      <div class="row">
+        <button id="yes">Yes 💙</button>
+        <button id="no">No</button>
+      </div>
+      <p class="msg" id="ans"></p>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    const snow = document.getElementById('snow');
+    const ctx = snow.getContext('2d');
+    let width, height;
+    const flakes = [];
+
+    function resize() {
+      width = snow.width = innerWidth;
+      height = snow.height = innerHeight;
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    for (let i = 0; i < 70; i++) {
+      flakes.push({
+        x: Math.random() * 2000,
+        y: Math.random() * 1200,
+        r: 1 + Math.random() * 3,
+        s: .3 + Math.random(),
+        d: Math.random() * 6
+      });
+    }
+    const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--flake') || '#fff';
+      flakes.forEach(function (flake) {
+        ctx.globalAlpha = .8;
+        ctx.beginPath();
+        ctx.arc(flake.x % width, flake.y, flake.r, 0, 7);
+        ctx.fill();
+        if (!still) {
+          flake.y += flake.s;
+          flake.d += .01;
+          flake.x += Math.sin(flake.d) * .4;
+          if (flake.y > height) {
+            flake.y = -5;
+            flake.x = Math.random() * width;
+          }
+        }
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    const $ = id => document.getElementById(id);
+    $('open').onclick = function () {
+      $('main').style.display = 'block';
+      $('hero').style.minHeight = '0';
+      $('main').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    const checks = [...document.querySelectorAll('.tck')];
+    checks.forEach(check => {
+      check.onchange = () => {
+        $('sign').disabled = !checks.every(item => item.checked);
+      };
+    });
+    $('sign').onclick = () => {
+      $('signed').textContent = 'Signed: Samar ✍️ (no takebacks 😌)';
+    };
+
+    const startDate = new Date(2026, 11, 17, 23, 0, 0);
+    function tick() {
+      const elapsed = Math.max(0, Date.now() - startDate);
+      const seconds = Math.floor(elapsed / 1000);
+      $('cd').textContent = Math.floor(seconds / 86400) + 1;
+      $('ch').textContent = Math.floor(seconds % 86400 / 3600);
+      $('cm').textContent = Math.floor(seconds % 3600 / 60);
+      $('cs').textContent = seconds % 60;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    document.querySelectorAll('.flip').forEach(card => {
+      card.onclick = () => card.classList.toggle('on');
+    });
+    document.querySelectorAll('.env').forEach(envelope => {
+      envelope.onclick = () => {
+        $('envmsg').textContent = envelope.getAttribute('data-m');
+      };
+    });
+
+    $('wadd').onclick = function () {
+      const text = $('wtxt').value.trim();
+      if (!text) return;
+      const wish = document.createElement('div');
+      wish.className = 'box';
+      wish.style.margin = '.6rem 0';
+      wish.textContent = '❄️ ' + text;
+      $('wlist').appendChild(wish);
+      $('wtxt').value = '';
+      $('wmsg').textContent = 'Yeh wish yaad rakhungi. Screenshot lekar mujhe bhej dena 💙';
+    };
+
+    let score = 0;
+    let spawnTimer;
+    let animationFrame;
+    let activeFlakes = [];
+
+    function stopGame() {
+      clearInterval(spawnTimer);
+      cancelAnimationFrame(animationFrame);
+    }
+
+    $('start').onclick = function () {
+      stopGame();
+      score = 0;
+      activeFlakes = [];
+      $('score').textContent = 0;
+      $('secret').textContent = '';
+      const arena = $('arena');
+      arena.innerHTML = '';
+
+      spawnTimer = setInterval(function () {
+        const flake = document.createElement('div');
+        flake.className = 'fl';
+        flake.textContent = '❄';
+        flake.setAttribute('role', 'button');
+        flake.setAttribute('aria-label', 'Snowflake');
+        flake.style.left = Math.max(0, Math.random() * (arena.clientWidth - 54)) + 'px';
+        const object = {
+          el: flake,
+          y: -60,
+          v: 1.3 + Math.random() * 1.3,
+          caught: false
+        };
+        flake.addEventListener('pointerdown', function (event) {
+          event.preventEvent?.();
+          event.preventDefault();
+          if (object.caught) return;
+          object.caught = true;
+          flake.remove();
+          score++;
+          $('score').textContent = score;
+          if (score >= 10) {
+            stopGame();
+            arena.innerHTML = '';
+            $('secret').textContent = 'Unlocked: tu mera favourite hello hai aur favourite “aaj kya kar raha hai”. 💙';
+          }
+        });
+        activeFlakes.push(object);
+        arena.appendChild(flake);
+      }, 700);
+
+      function loop() {
+        activeFlakes = activeFlakes.filter(function (object) {
+          if (object.caught) return false;
+          object.y += object.v;
+          object.el.style.top = object.y + 'px';
+          if (object.y > arena.clientHeight) {
+            object.caught = true;
+            object.el.remove();
+            return false;
+          }
+          return true;
+        });
+        animationFrame = requestAnimationFrame(loop);
+      }
+      loop();
+    };
+
+    function burst() {
+      const symbols = ['❄️', '💙', '✨', '🤍', '💖'];
+      for (let i = 0; i < 45; i++) {
+        const pop = document.createElement('div');
+        pop.className = 'pop';
+        pop.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        pop.style.left = Math.random() * 100 + 'vw';
+        pop.style.fontSize = (16 + Math.random() * 22) + 'px';
+        pop.style.animationDelay = Math.random() * 1.2 + 's';
+        document.body.appendChild(pop);
+        setTimeout(() => pop.remove(), 4500);
+      }
+    }
+
+    const noLabels = ['No', 'Soch le ek baar aur 😌', 'Itni jaldi? Abhi toh Day 1 hai 😭', 'Yeh button kaam nahi karta 🙈', 'Samar please 🥺', 'Bhaag mat 😤'];
+    let noIndex = 0;
+    let yesScale = 1;
+    const no = $('no');
+    const yes = $('yes');
+
+    function dodge(event) {
+      if (event) event.preventDefault();
+      noIndex = (noIndex + 1) % noLabels.length;
+      no.textContent = noLabels[noIndex];
+      yesScale += .18;
+      yes.style.transform = 'scale(' + yesScale + ')';
+      no.style.position = 'fixed';
+      const maxX = Math.max(10, innerWidth - no.offsetWidth - 10);
+      const maxY = Math.max(10, innerHeight - no.offsetHeight - 10);
+      no.style.left = (10 + Math.random() * maxX) + 'px';
+      no.style.top = (10 + Math.random() * maxY) + 'px';
+    }
+    no.addEventListener('mouseover', dodge);
+    no.addEventListener('touchstart', dodge, { passive: false });
+    no.addEventListener('click', dodge);
+    yes.onclick = function () {
+      burst();
+      no.style.display = 'none';
+      yes.style.transform = 'scale(1)';
+      yes.disabled = true;
+      $('q').innerHTML = 'Yay! 🎉';
+      $('sq').textContent = '';
+      $('ans').textContent = 'Officially stuck with me, Samar. No refunds, no exchange. Happy Day 1, Winter. 💙';
+    };
+  })();
+  </script>
+</body>
+</html>
